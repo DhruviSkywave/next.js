@@ -1,5 +1,15 @@
 import { Revenue } from './definitions';
 
+export function useDebounce(callback: (...args: any[]) => void, delay: number) {
+  let timeout: NodeJS.Timeout;
+
+  return (...args: any[]) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => callback(...args), delay);
+  };
+}
+
+
 export const formatCurrency = (amount: number) => {
   return (amount / 100).toLocaleString('en-US', {
     style: 'currency',

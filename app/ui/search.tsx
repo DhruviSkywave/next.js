@@ -1,18 +1,26 @@
-'use client';
+"use client";
 
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import { useRouter, useSearchParams } from "next/navigation";
+import { useDebounce } from "@/app/lib/utils";
 
-export default function Search({ placeholder }: { placeholder: string }) {
+export default function SearchBar() {
+  const router = useRouter();
+  const params = useSearchParams();
+
+  const search = params.get("query") || "";
+  const page = params.get("page") || "1";
+
+  const updateQuery = useDebounce((value: string) => {
+    router.push(`/dashboard/invoices?query=${value}&page=1`);
+  }, 400);
+
   return (
-    <div className="relative flex flex-1 flex-shrink-0">
-      <label htmlFor="search" className="sr-only">
-        Search
-      </label>
-      <input
-        className="peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500"
-        placeholder={placeholder}
-      />
-      <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
-    </div>
+    <input
+      type="text"
+      placeholder="Search invoices..."
+      defaultValue={search}
+      onChange={(e) => updateQuery(e.target.value)}
+      className="border rounded px-3 py-2 w-full"
+    />
   );
 }
